@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irvine Nursery Directory & Relocation Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cozyCream: '#FAF6F0',
+                        cozySlate: '#354F52',
+                        cozyMint: '#84A98C',
+                        cozySage: '#588157',
+                        cozyCoral: '#E76F51',
+                        cozyDark: '#2F3E46',
+                        cozyDustyRose: '#E0A899'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        fredoka: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide-container {
+            display: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .slide-container.active {
+            display: flex;
+            opacity: 1;
+        }
+        .cozy-glass {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(230, 223, 213, 0.6);
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+            -webkit-perspective: 1000px;
+        }
+        .card-inner {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            -webkit-transform-style: preserve-3d;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .card-front {
+            z-index: 2;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            z-index: 1;
+        }
+        .map-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="bg-slate-200 min-h-screen flex flex-col justify-center items-center py-4 px-2 md:py-6 font-sans">
+
+    <div class="relative w-full max-w-6xl h-[92vh] max-h-[820px] bg-[#FAF6F0] rounded-3xl shadow-2xl overflow-hidden flex flex-col justify-between p-4 md:p-6 border-l-[8px] md:border-l-[12px] border-cozySage">
+        
+        <!-- TOP STATUS BAR -->
+        <div class="flex flex-wrap gap-2 justify-between items-center border-b border-[#E6DFD5] pb-4 z-10">
+            <div class="flex items-center gap-3">
+                <span class="bg-cozyCoral text-white text-[10px] md:text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider font-fredoka">September Admissions</span>
+                <span class="text-cozyDark text-xs md:text-sm font-medium">
+                    <i class="fa-solid fa-map-location-dot text-cozyCoral mr-1"></i> Irvine Nursery & Daycare Directory
+                </span>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:flex items-center gap-2 text-xs font-medium text-slate-500">
+                    <span class="w-3 h-3 rounded-full bg-cozyCoral inline-block"></span> Premium
+                    <span class="w-3 h-3 rounded-full bg-cozySage inline-block ml-1"></span> Standard
+                    <span class="w-3 h-3 rounded-full bg-cozyMint inline-block ml-1"></span> In-Home / Budget
+                </div>
+                <div class="text-[10px] md:text-xs font-bold text-cozySlate font-fredoka uppercase tracking-wider">Monroe Road Area, CA</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: HOME COVER PAGE -->
+        <div class="slide-container active flex-col justify-center items-center h-full text-center px-4 md:px-12 py-4 space-y-6 overflow-y-auto" id="slide1">
+            <div class="space-y-4">
+                <div class="inline-flex items-center justify-center bg-[#EAF4EC] border border-cozyMint/50 text-cozySage rounded-full py-1.5 px-5 font-fredoka font-semibold text-xs md:text-sm tracking-wide">
+                    📍 Field Report & Local guide
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold text-cozyDark leading-tight font-fredoka max-w-4xl mx-auto">
+                    The Ultimate Nursery Guide
+                </h1>
+                <p class="text-sm md:text-lg text-slate-500 max-w-2xl mx-auto font-medium leading-relaxed">
+                    A highly detailed local directory exploring certified daycares, nurseries, and kindergartens within a <span class="text-cozyCoral font-semibold">10-15 minute driving radius</span> from Monroe Road.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full max-w-3xl pt-2">
+                <div class="cozy-glass rounded-2xl p-4 shadow-sm border border-cozyMint/20">
+                    <h3 class="font-fredoka font-bold text-xl md:text-2xl text-cozySage">10+</h3>
+                    <p class="text-[9px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wide mt-0.5">Local Nurseries</p>
+                </div>
+                <div class="cozy-glass rounded-2xl p-4 shadow-sm border border-cozyCoral/20">
+                    <h3 class="font-fredoka font-bold text-xl md:text-2xl text-cozyCoral">10-15 Min</h3>
+                    <p class="text-[9px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wide mt-0.5">Max Drive Commute</p>
+                </div>
+                <div class="cozy-glass rounded-2xl p-4 shadow-sm border border-cozySlate/20">
+                    <h3 class="font-fredoka font-bold text-xl md:text-2xl text-cozySlate">100% True</h3>
+                    <p class="text-[9px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wide mt-0.5">Verified Details</p>
+                </div>
+                <div class="cozy-glass rounded-2xl p-4 shadow-sm border border-cozyDustyRose/20">
+                    <h3 class="font-fredoka font-bold text-xl md:text-2xl text-cozyCoral">Structured</h3>
+                    <p class="text-[9px] md:text-[11px] font-bold text-slate-400 uppercase tracking-wide mt-0.5">Budgets Categorized</p>
+                </div>
+            </div>
+
+            <p class="text-[10px] md:text-xs text-slate-400 italic">
+                Tip: Navigate using the bottom buttons or <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-sans text-[10px]">Left</kbd> and <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-sans text-[10px]">Right</kbd> arrow keys. Click any school photo card to flip it over!
+            </p>
+        </div>
+
+        <!-- SLIDE 2: THE INTERACTIVE GRAPHICAL MAP VIEW -->
+        <div class="slide-container flex-col h-full space-y-4 overflow-y-auto" id="slide2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">Neighborhood Location Explorer</h2>
+                    <p class="text-[11px] md:text-xs text-slate-500">Interactive overview of nurseries from Monroe Road. Click any school badge to jump straight to its slide!</p>
+                </div>
+                <div class="bg-cozySlate text-white text-[10px] md:text-xs py-1 px-3 rounded-full font-fredoka">
+                    <i class="fa-solid fa-hand-pointer mr-1"></i> Interactive Map
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:h-[440px] w-full items-stretch">
+                <!-- Left Vector Clickable Map -->
+                <div class="col-span-1 md:col-span-8 bg-[#E6DFD5]/30 rounded-2xl p-6 relative flex items-center justify-center border border-[#EAE3D2] overflow-hidden shadow-inner min-h-[250px] md:min-h-0">
+                    <div class="absolute inset-0 bg-[radial-gradient(#C2B8A3_1px,transparent_1px)] [background-size:18px_18px] opacity-30"></div>
+                    
+                    <!-- Center Home Node -->
+                    <div class="absolute bg-cozyCoral text-white rounded-full p-2.5 md:p-4 shadow-xl text-center font-fredoka font-semibold z-10 border-4 border-white map-pulse">
+                        <i class="fa-solid fa-house-chimney text-sm md:text-lg block"></i>
+                        <span class="text-[8px] md:text-[10px] uppercase">Monroe Rd</span>
+                    </div>
+
+                    <!-- Inner Radius 2 Miles -->
+                    <div class="absolute border border-dashed border-[#C2B8A3]/80 rounded-full w-36 h-36 md:w-48 md:h-48 flex items-end justify-center pointer-events-none">
+                        <span class="text-[8px] text-slate-400 font-bold mb-1 uppercase tracking-widest">Under 2 Miles</span>
+                    </div>
+                    <!-- Outer Radius 5 Miles -->
+                    <div class="absolute border border-dashed border-[#C2B8A3]/50 rounded-full w-[260px] h-[260px] md:w-[360px] md:h-[360px] flex items-end justify-center pointer-events-none">
+                        <span class="text-[8px] text-slate-400 font-bold mb-1 uppercase tracking-widest">Under 5 Miles</span>
+                    </div>
+
+                    <!-- Interactive School Badges pointing to their slides -->
+                    <!-- Tutor Time (Slide 3) -->
+                    <button onclick="goToSlide(3)" class="absolute top-[28%] left-[45%] bg-cozySage hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 1. Tutor Time
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">1.2 miles • 3 mins</span>
+                    </button>
+
+                    <!-- Everbrook (Slide 4) -->
+                    <button onclick="goToSlide(4)" class="absolute top-[18%] left-[72%] bg-cozySage hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 2. Everbrook
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">6.5 miles • 12 mins</span>
+                    </button>
+
+                    <!-- Westcliff (Slide 5) -->
+                    <button onclick="goToSlide(5)" class="absolute top-[52%] left-[28%] bg-cozyCoral hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-star mr-1 text-[9px] text-yellow-300"></i> 3. WELA
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">2.1 miles • 6 mins</span>
+                    </button>
+
+                    <!-- Turtle Rock (Slide 6) -->
+                    <button onclick="goToSlide(6)" class="absolute top-[78%] left-[64%] bg-cozyCoral hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 4. Turtle Rock
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">6.2 miles • 11 mins</span>
+                    </button>
+
+                    <!-- LePort (Slide 7) -->
+                    <button onclick="goToSlide(7)" class="absolute top-[22%] left-[18%] bg-cozyCoral hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 5. LePort
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">3.5 miles • 9 mins</span>
+                    </button>
+
+                    <!-- Childtime (Slide 8) -->
+                    <button onclick="goToSlide(8)" class="absolute top-[68%] left-[44%] bg-cozySage hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 6. Childtime
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">1.8 miles • 6 mins</span>
+                    </button>
+
+                    <!-- Saint Andrew (Slide 9) -->
+                    <button onclick="goToSlide(9)" class="absolute top-[38%] left-[12%] bg-cozySage hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 7. Saint Andrew
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">4.1 miles • 8 mins</span>
+                    </button>
+
+                    <!-- UCI Infant/Toddler (Slide 10) -->
+                    <button onclick="goToSlide(10)" class="absolute top-[84%] left-[22%] bg-cozyMint hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-location-dot mr-1 text-[9px]"></i> 8. UCI Infant/Toddler
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">6.8 miles • 14 mins</span>
+                    </button>
+
+                    <!-- In-Home Sunshine (Slide 11) -->
+                    <button onclick="goToSlide(11)" class="absolute top-[48%] left-[68%] bg-cozyMint hover:bg-cozyDark text-white font-bold py-1 px-2.5 md:py-1.5 md:px-3 rounded-full shadow-md text-[9px] md:text-xs transition duration-200 z-20 group">
+                        <i class="fa-solid fa-house-user mr-1 text-[9px]"></i> Sunshine (In-Home)
+                        <span class="absolute -top-7 left-1/2 transform -translate-x-1/2 bg-cozyDark text-white text-[9px] font-medium rounded py-0.5 px-1.5 whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity">1.5 miles • 5 mins</span>
+                    </button>
+                </div>
+
+                <!-- Right Guide Sidebar -->
+                <div class="col-span-1 md:col-span-4 flex flex-col justify-between gap-4">
+                    <div class="bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] shadow-sm flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-fredoka font-bold text-sm md:text-base text-cozySlate mb-2">Distance & Commutes</h3>
+                            <p class="text-xs leading-relaxed text-slate-500 mb-4">
+                                Monroe Road is directly connected along Culver Dr & Alton Pkwy, bringing highly rated nurseries well under 15 minutes drive.
+                            </p>
+                        </div>
+                        <div class="space-y-2">
+                            <div onclick="goToSlide(3)" class="flex items-center justify-between text-xs p-2 md:p-2.5 bg-cozyCream hover:bg-[#EAF4EC] border border-[#EAE3D2] rounded-xl cursor-pointer transition">
+                                <span class="font-semibold text-cozyDark">1. Tutor Time</span>
+                                <span class="text-cozySage font-bold"><i class="fa-solid fa-car mr-1"></i>3-5 Min</span>
+                            </div>
+                            <div onclick="goToSlide(5)" class="flex items-center justify-between text-xs p-2 md:p-2.5 bg-cozyCream hover:bg-[#EAF4EC] border border-[#EAE3D2] rounded-xl cursor-pointer transition">
+                                <span class="font-semibold text-cozyDark">3. Westcliff Academy</span>
+                                <span class="text-cozySage font-bold"><i class="fa-solid fa-car mr-1"></i>6 Min</span>
+                            </div>
+                            <div onclick="goToSlide(6)" class="flex items-center justify-between text-xs p-2 md:p-2.5 bg-cozyCream hover:bg-[#EAF4EC] border border-[#EAE3D2] rounded-xl cursor-pointer transition">
+                                <span class="font-semibold text-cozyDark">4. Turtle Rock Preschool</span>
+                                <span class="text-cozyCoral font-bold"><i class="fa-solid fa-car mr-1"></i>11 Min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: TUTOR TIME OF IRVINE -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">1. Tutor Time of Irvine (Walnut Ave)</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 1.2 Miles (3–5 Min Drive) • Standard Mid-Range Option</p>
+                </div>
+                <div class="bg-cozySage text-white text-xs px-3 py-1 rounded-full font-fredoka">Standard Brand</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://www.tutortime.com/child-care-centers/find-a-school/search-results/?location=monroe+road%2C+Irvine%2C+California&range=20" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> tutortime.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 551-5121</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$1,850 - $2,200</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Rolling / Early Sept</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Active physical milestones tracking, specialized child motor learning setups, and standard daily cognitive play plans.
+                            <br><strong>Requirements:</strong> Physical form LIC 701, complete vaccine card record, $150 deposit.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Includes real-time feed cameras; very close to Monroe Rd.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Waitlists can be long for the most popular morning spots.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register a tour online or call to schedule an in-person walk-through.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard3" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard3', event)">
+                        <!-- Front -->
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_3_front" src="Screen Shot 2026-07-17 at 11.06.54 AM.png" onload="handleImgLoad(this, 'ph_3_front')" onerror="handleImgError(this, 'ph_3_front')" alt="Classroom Play Space" class="w-full h-full object-cover hidden">
+                                <div id="ph_3_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-shapes text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_3_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_3_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_3_front', 'ph_3_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Classroom Play Area</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Page</span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_3_back" src="Screen Shot 2026-07-17 at 11.06.01 AM.png" onload="handleImgLoad(this, 'ph_3_back')" onerror="handleImgError(this, 'ph_3_back')" alt="Outdoor Playground" class="w-full h-full object-cover hidden">
+                                <div id="ph_3_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-tree-city text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_3_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_3_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_3_back', 'ph_3_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Outdoor Playground</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Click on the card to flip, or click "Choose Photo" to customize the images!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: EVERBROOK ACADEMY -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide4">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">2. Everbrook Academy of Irvine</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 6.5 Miles (12 Min Drive via I-5 S) • Modern Standard</p>
+                </div>
+                <div class="bg-cozySage text-white text-xs px-3 py-1 rounded-full font-fredoka">STEAM Focused</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://www.everbrookacademy.com/our-schools/tuition/" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> everbrookacademy.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 502-4640</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$1,900 - $2,300</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Late August / Rolling</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Rich STEAM (Science, Technology, Engineering, Art, Math) active learning labs structured for inquisitive toddlers.
+                            <br><strong>Requirements:</strong> $200 enrollment deposit, standard CA health forms, immunization records.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">STEAM integrated spaces; diapers and wipes included in tuition.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Slightly longer driving commute via Interstate 5 South.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Inquire on their website tuition page to secure a registration packet.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard4" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard4', event)">
+                        <!-- Front -->
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_4_front" src="Screen Shot 2026-07-17 at 10.10.20 AM.png" onload="handleImgLoad(this, 'ph_4_front')" onerror="handleImgError(this, 'ph_4_front')" alt="Friendly Classroom Care" class="w-full h-full object-cover hidden">
+                                <div id="ph_4_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-face-smile-beam text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_4_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_4_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_4_front', 'ph_4_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Warm Classroom & Care</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_4_back" src="Screen Shot 2026-07-17 at 11.07.40 AM.png" onload="handleImgLoad(this, 'ph_4_back')" onerror="handleImgError(this, 'ph_4_back')" alt="Lobby Entrance Desk" class="w-full h-full object-cover hidden">
+                                <div id="ph_4_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-hotel text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_4_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_4_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_4_back', 'ph_4_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Welcome Lobby</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Click on the card to flip, or click "Choose Photo" to customize the images!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: WESTCLIFF EARLY LEARNING ACADEMY -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide5">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">3. Westcliff Early Learning Academy (WELA)</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 2.1 Miles (6 Min Drive via Alton Pkwy) • Premium Campus</p>
+                </div>
+                <div class="bg-cozyCoral text-white text-xs px-3 py-1 rounded-full font-fredoka">New Campus</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://www.westcliffearlylearning.com/" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> westcliffearlylearning.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 825-5500</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$2,000 - $2,500</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Late August / Sept</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Innovative dual-language immersion setups, merging elements of Montessori, Reggio Emilia, and university early study frameworks.
+                            <br><strong>Requirements:</strong> Immunization record transfer, general child profile, enrollment agreement.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Brand new state-of-the-art campus; lower teacher ratios (1:6).</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Recently opened; fewer parent reviews.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register on their web portal to book a physical walkthrough tour.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard5" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard5', event)">
+                        <!-- Front -->
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_5_front" src="Screen Shot 2026-07-17 at 11.11.11 AM.png" onload="handleImgLoad(this, 'ph_5_front')" onerror="handleImgError(this, 'ph_5_front')" alt="WELA Exterior Campus" class="w-full h-full object-cover hidden">
+                                <div id="ph_5_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-school text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_5_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_5_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_5_front', 'ph_5_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Modern Front Campus</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_5_back" src="Screen Shot 2026-07-17 at 11.09.24 AM.png" onload="handleImgLoad(this, 'ph_5_back')" onerror="handleImgError(this, 'ph_5_back')" alt="Sensory Outdoor Play" class="w-full h-full object-cover hidden">
+                                <div id="ph_5_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-circle-play text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_5_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_5_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_5_back', 'ph_5_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Sensory Playscape</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Click on the card to flip, or click "Choose Photo" to customize the images!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: TURTLE ROCK PRESCHOOL -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide6">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">4. Turtle Rock Preschool</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 6.2 Miles (11–14 Min Drive) • High-End Option</p>
+                </div>
+                <div class="bg-cozyCoral text-white text-xs px-3 py-1 rounded-full font-fredoka">Premium Care</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <!-- FIXED md-col-span-7 to md:col-span-7 below -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://turtlerockpreschool.com/" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> turtlerockpreschool.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 854-7625</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$2,520 - $2,775</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Late August / Early Sept</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Top-tier academic curriculum containing beautiful natural play yards, and freshly prepared hot daily organic lunches.
+                            <br><strong>Requirements:</strong> $125 waitlist application fee, $350 enrollment fee, physical exam form LIC 701.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Chef-prepared healthy organic hot lunch is fully included in tuition rates.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Highest pricing structure in the area; highly competitive waitlists.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register on their online waitlist immediately to explore current September vacancies.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard6" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard6', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_6_front" src="Screen Shot 2026-07-17 at 11.12.11 AM.png" onload="handleImgLoad(this, 'ph_6_front')" onerror="handleImgError(this, 'ph_6_front')" alt="Turtle Rock Playground" class="w-full h-full object-cover hidden">
+                                <div id="ph_6_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-children text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_6_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_6_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_6_front', 'ph_6_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Lush Shaded Play Yard</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_6_back" src="Screen Shot 2026-07-17 at 11.12.48 AM.png" onload="handleImgLoad(this, 'ph_6_back')" onerror="handleImgError(this, 'ph_6_back')" alt="Turtle Rock Dining" class="w-full h-full object-cover hidden">
+                                <div id="ph_6_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-apple-whole text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_6_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_6_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_6_back', 'ph_6_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Healthy Dining Hall</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: LEPORT MONTESSORI WESTPARK -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide7">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">5. LePort Montessori Westpark</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 3.5 Miles (8–10 Min Drive) • High-End Montessori</p>
+                </div>
+                <div class="bg-cozyCoral text-white text-xs px-3 py-1 rounded-full font-fredoka">Premium Care</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://www.leportmontessori.com/schools/westpark-irvine/" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> leportmontessori.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 559-4211</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$2,200 - $2,600</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Late August / Sept</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Prominent AMI-certified spaces structured to guide coordination, motor skills, self-reliance, and basic physical activities.
+                            <br><strong>Requirements:</strong> Application fee, physician health forms, standard immunization records.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Exceptional self-care structures; lead teachers are fully AMI certified.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Highly focused quiet learning structures; less unguided wild play.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register online for parent information sessions or coordinate an individual site walkthrough.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard7" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard7', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_7_front" src="Screen Shot 2026-07-17 at 1.22.39 PM.png" onload="handleImgLoad(this, 'ph_7_front')" onerror="handleImgError(this, 'ph_7_front')" alt="LePort Montessori" class="w-full h-full object-cover hidden">
+                                <div id="ph_7_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-shapes text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_7_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_7_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_7_front', 'ph_7_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Modern Front Campus</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_7_back" src="Screen Shot 2026-07-17 at 11.27.44 AM.png" onload="handleImgLoad(this, 'ph_7_back')" onerror="handleImgError(this, 'ph_7_back')" alt="LePort Sink" class="w-full h-full object-cover hidden">
+                                <div id="ph_7_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-faucet text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_7_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_7_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_7_back', 'ph_7_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Outdoor Playground</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: CHILDTIME OF IRVINE -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide8">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">6. Childtime of Irvine</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 1.8 Miles (5–7 Min Drive) • Standard Mid-Range Option</p>
+                </div>
+                <div class="bg-cozySage text-white text-xs px-3 py-1 rounded-full font-fredoka">Standard Brand</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://www.childtime.com/your-local-school/irvine-ca-0206/" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> childtime.com</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 857-1111</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$1,800 - $2,100</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Sept Start / Year-round</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Warm wooden toy focus inspired by Reggio Emilia setups. Beautiful, cozy visual spaces and collaborative play groupings.
+                            <br><strong>Requirements:</strong> Physical form LIC 701, child emergency information, standard vaccinations checklist.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Warm wood visual layouts; very prompt morning commute routes.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Teacher ratios are maintained exactly at state legal caps.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Submit an application form on their local center portal to secure current availability.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard8" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard8', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_8_front" src="Screen Shot 2026-07-17 at 11.30.51 AM.png" onload="handleImgLoad(this, 'ph_8_front')" onerror="handleImgError(this, 'ph_8_front')" alt="Childtime Classroom" class="w-full h-full object-cover hidden">
+                                <div id="ph_8_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-puzzle-piece text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_8_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_8_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_8_front', 'ph_8_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Classroom</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_8_back" src="Screen Shot 2026-07-17 at 11.31.43 AM.png" onload="handleImgLoad(this, 'ph_8_back')" onerror="handleImgError(this, 'ph_8_back')" alt="Childtime Play" class="w-full h-full object-cover hidden">
+                                <div id="ph_8_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-couch text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_8_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_8_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_8_back', 'ph_8_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Outdoor play area</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: SAINT ANDREW'S CHILDREN'S CENTER -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide9">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">7. Saint Andrew’s Children’s Center</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 4.1 Miles (8–10 Min Drive) • Standard Mid-Range Option</p>
+                </div>
+                <div class="bg-cozySage text-white text-xs px-3 py-1 rounded-full font-fredoka">Community Value</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://sa-kids.org" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> sa-kids.org</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 551-2350</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$2,019</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Late August / Early Sept</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Friendly community-centric facility offering organic dining menus. Toddler physical expression games are fully included.
+                            <br><strong>Requirements:</strong> Completed pre-admission medical reports, family identification proofs.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Includes healthy organic dinners and daily milk options on-campus.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Closed on local holiday structures which corporate calendars may not mirror.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register on their downloadable portal sheets and submit via electronic delivery.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard9" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard9', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_9_front" src="Screen Shot 2026-07-17 at 11.35.07 AM.png" onload="handleImgLoad(this, 'ph_9_front')" onerror="handleImgError(this, 'ph_9_front')" alt="Saint Andrew Classroom" class="w-full h-full object-cover hidden">
+                                <div id="ph_9_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-palette text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_9_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_9_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_9_front', 'ph_9_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">classroom</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_9_back" src="Screen Shot 2026-07-17 at 11.36.45 AM.png" onload="handleImgLoad(this, 'ph_9_back')" onerror="handleImgError(this, 'ph_9_back')" alt="Saint Andrew Play" class="w-full h-full object-cover hidden">
+                                <div id="ph_9_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-tree text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_9_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_9_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_9_back', 'ph_9_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">indoor playarea</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: UCI INFANT/TODDLER CENTER -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide10">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">8. UCI Infant/Toddler Center</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 6.8 Miles (12–15 Min Drive) • University Budget Option</p>
+                </div>
+                <div class="bg-cozyMint text-white text-xs px-3 py-1 rounded-full font-fredoka">University Value</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Website</span>
+                            <a href="https://childcare.uci.edu" target="_blank" class="text-xs font-semibold text-cozySlate hover:underline break-all"><i class="fa-solid fa-link mr-1"></i> childcare.uci.edu</a>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block"><i class="fa-solid fa-phone mr-1"></i> +1 (949) 824-2100</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$1,750 (Excellent Community Rate)</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Sept Start</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozySage"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Managed directly by university child development experts. Highly structured milestone records with continuous feedback.
+                            <br><strong>Requirements:</strong> General student registry profile, medical checkup proof.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Exceptional research-backed care structures; low child-to-adult ratios.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Priority given to university members; limited general community vacancies.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Register on their community waitlist on the official UCI childcare portal.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard10" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard10', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_10_front" src="Screen Shot 2026-07-17 at 11.39.13 AM.png" onload="handleImgLoad(this, 'ph_10_front')" onerror="handleImgError(this, 'ph_10_front')" alt="UCI Nature Playground" class="w-full h-full object-cover hidden">
+                                <div id="ph_10_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-leaf text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_10_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_10_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_10_front', 'ph_10_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">Modern Front Campus</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_10_back" src="Screen Shot 2026-07-17 at 11.37.45 AM.png" onload="handleImgLoad(this, 'ph_10_back')" onerror="handleImgError(this, 'ph_10_back')" alt="UCI Study Room" class="w-full h-full object-cover hidden">
+                                <div id="ph_10_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-eye text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_10_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_10_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_10_back', 'ph_10_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">classroom</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: IRVINE SUNSHINE FAMILY -->
+        <div class="slide-container h-full flex-col space-y-4 overflow-y-auto" id="slide11">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <div>
+                    <h2 class="text-xl md:text-2xl font-fredoka font-bold text-cozySlate">9. Irvine Sunshine Family (In-Home)</h2>
+                    <p class="text-xs text-slate-500"><i class="fa-solid fa-car text-cozySage mr-1"></i> 1.5 Miles (4–6 Min Drive) • In-Home Budget Option</p>
+                </div>
+                <div class="bg-cozyMint text-white text-xs px-3 py-1 rounded-full font-fredoka">In-Home Care</div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 w-full items-stretch flex-1">
+                <!-- Info Grid -->
+                <div class="col-span-1 md:col-span-7 bg-white rounded-2xl p-4 md:p-5 border border-[#E6DFD5] flex flex-col justify-between gap-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Registry Link</span>
+                            <span class="text-xs font-semibold text-cozyDark block font-fredoka"><i class="fa-solid fa-list mr-1"></i> City Licensed Providers</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Phone</span>
+                            <span class="text-xs font-semibold text-slate-700 block font-fredoka"><i class="fa-solid fa-phone mr-1"></i> (949) 573-4128</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Monthly Price</span>
+                            <span class="text-xs font-bold text-cozyDark block font-fredoka">$1,200 - $1,500</span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] md:text-[10px] font-bold text-slate-400 uppercase block">Program Start</span>
+                            <span class="text-xs font-semibold text-slate-700 block">Flexible Rolling Admissions</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-cozyCream p-3.5 rounded-xl border border-[#EAE3D2] space-y-1">
+                        <h4 class="text-xs font-bold text-cozyDark"><i class="fa-solid fa-scroll mr-1 text-cozyDark"></i> Program & Requirements</h4>
+                        <p class="text-[10px] md:text-[11px] text-slate-500 leading-normal">
+                            <strong>Overview:</strong> Flexible hours (7:30 AM to 7:00 PM), low-stress developmental play spaces, and high individualized attention.
+                            <br><strong>Requirements:</strong> California vaccine log, family emergency contact sheets.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-[#EAF4EC] p-3 rounded-xl border-l-4 border-cozySage">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-cozySage uppercase">Pros</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Highly flexible evening pickup hours; small family environment.</p>
+                        </div>
+                        <div class="bg-[#FDF0ED] p-3 rounded-xl border-l-4 border-cozyCoral">
+                            <h5 class="text-[9px] md:text-[10px] font-bold text-[#8F3B24] uppercase">Cons</h5>
+                            <p class="text-[9px] md:text-[10px] text-slate-600 leading-relaxed mt-0.5">Very limited online footprint; requires physically walking through.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-xs text-slate-500">
+                        <strong>How to Apply:</strong> Coordinate directly with the provider to book an evening tour.
+                    </div>
+                </div>
+
+                <!-- Interactive Card -->
+                <div class="col-span-1 md:col-span-5 flex flex-col justify-between relative perspective-1000 min-h-[350px] md:min-h-0 gap-2">
+                    <div id="innerCard11" class="card-inner w-full h-[280px] md:h-[350px] relative cursor-pointer shadow-md rounded-2xl" onclick="flipCard('innerCard11', event)">
+                        <div class="card-front bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_11_front" src="Screen Shot 2026-07-17 at 11.41.32 AM.png" onload="handleImgLoad(this, 'ph_11_front')" onerror="handleImgError(this, 'ph_11_front')" alt="Reading Room" class="w-full h-full object-cover hidden">
+                                <div id="ph_11_front" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-book-open text-4xl mb-2 text-cozySage"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_11_front', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_11_front" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_11_front', 'ph_11_front')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">outdoor play area</span>
+                                <span class="text-xs text-cozyCoral"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Photo</span>
+                            </div>
+                        </div>
+                        <div class="card-back bg-slate-100 rounded-2xl overflow-hidden border border-[#E6DFD5] flex flex-col">
+                            <div class="relative w-full h-[220px] md:h-[290px] bg-[#EAE3D2] flex flex-col justify-center items-center overflow-hidden">
+                                <img id="img_11_back" src="Screen Shot 2026-07-17 at 11.42.17 AM.png" onload="handleImgLoad(this, 'ph_11_back')" onerror="handleImgError(this, 'ph_11_back')" alt="Home Play Space" class="w-full h-full object-cover hidden">
+                                <div id="ph_11_back" class="flex flex-col items-center justify-center p-6 text-center text-cozySlate">
+                                    <i class="fa-solid fa-gamepad text-4xl mb-2 text-cozyCoral"></i>
+                                    <span class="text-xs font-semibold">Click Choose Photo to set</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-black/60 text-white text-[10px] px-2 py-1 rounded flex items-center gap-1 hover:bg-black upload-btn" onclick="triggerUpload('input_11_back', event)">
+                                    <i class="fa-solid fa-folder-open"></i> Choose Photo
+                                </div>
+                                <input type="file" id="input_11_back" class="hidden" accept="image/*" onchange="handlePhotoUpload(this, 'img_11_back', 'ph_11_back')">
+                            </div>
+                            <div class="p-3 bg-white flex justify-between items-center flex-1">
+                                <span class="text-xs font-semibold text-slate-700">children activities</span>
+                                <span class="text-xs text-cozySage"><i class="fa-solid fa-arrows-rotate mr-1"></i> Flip Back</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-xl border border-[#E6DFD5] text-[10px] md:text-[11px] text-slate-500 italic text-center">
+                        Customize these slides with your actual nursery photos!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 12: STRATEGIC ACTION TIMELINE -->
+        <div class="slide-container h-full flex-col justify-center items-center text-center space-y-6 overflow-y-auto" id="slide12">
+            <div class="space-y-3">
+                <h1 class="text-2xl md:text-4xl font-bold text-cozySlate font-fredoka">Transition Timeline & Deployment Roadmap</h1>
+                <p class="text-xs md:text-base text-slate-500 max-w-2xl mx-auto">
+                    Actionable operational steps to finalize enrollment, health credentials, and site-readiness smoothly.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl pt-4 text-left">
+                <div class="bg-white p-6 rounded-2xl border border-[#E6DFD5] shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-cozyCoral text-white font-bold rounded-full w-8 h-8 flex items-center justify-center font-fredoka text-sm shadow-sm">1</div>
+                        <h3 class="font-fredoka font-semibold text-cozyDark text-sm mt-3">Finalize Enrollment Spot</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">
+                            Complete the registration portal fields and submit standard enrollment deposits at selected facilities to secure the September opening.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-bold text-cozyCoral uppercase tracking-wider">Timeline: Immediate Action</span>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl border border-[#E6DFD5] shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-cozySage text-white font-bold rounded-full w-8 h-8 flex items-center justify-center font-fredoka text-sm shadow-sm">2</div>
+                        <h3 class="font-fredoka font-semibold text-cozyDark text-sm mt-3">Register Health Records</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">
+                            Submit physical immunization cards (translated from the German yellow card) to the facility to satisfy the standard state safety credentials.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-bold text-cozySage uppercase tracking-wider">Timeline: Prior to Start</span>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl border border-[#E6DFD5] shadow-sm space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="bg-cozyMint text-white font-bold rounded-full w-8 h-8 flex items-center justify-center font-fredoka text-sm shadow-sm">3</div>
+                        <h3 class="font-fredoka font-semibold text-cozyDark text-sm mt-3">Execute Walkthroughs</h3>
+                        <p class="text-xs text-slate-500 leading-relaxed mt-1">
+                            Coordinate brief physical walkthrough tours of the chosen campus to review play layouts and confirm direct onboarding logistics.
+                        </p>
+                    </div>
+                    <span class="text-[10px] font-bold text-cozyMint uppercase tracking-wider">Timeline: Relocation Week 1</span>
+                </div>
+            </div>
+            
+            <div class="bg-[#EAF4EC] py-2 px-5 rounded-full border border-cozyMint/40 text-xs text-cozySage font-semibold inline-block font-fredoka">
+                <i class="fa-solid fa-clock mr-1"></i> Transition logistics structured and optimized for operational readiness.
+            </div>
+        </div>
+
+        <!-- BOTTOM PERSISTENT NAVIGATION BAR -->
+        <div class="flex justify-between items-center border-t border-[#E6DFD5] pt-4 mt-2 z-10 gap-2">
+            <button onclick="prevSlide()" class="bg-white hover:bg-cozyCream text-cozyDark font-fredoka font-bold py-2 px-4 md:py-2.5 md:px-6 rounded-xl border border-[#C2B8A3] shadow-sm transition duration-150 flex items-center gap-2 text-xs md:text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Previous
+            </button>
+            
+            <div class="flex flex-col items-center gap-1.5 md:gap-2">
+                <span id="slideIndicator" class="text-[10px] md:text-xs font-bold text-slate-500 font-fredoka">Slide 1 of 12</span>
+                <div class="hidden md:flex gap-1.5" id="progressDots">
+                    <!-- Dots populated programmatically -->
+                </div>
+            </div>
+            
+            <button onclick="nextSlide()" class="bg-cozySlate hover:bg-cozyDark text-[#FAF6F0] font-fredoka font-bold py-2 px-4 md:py-2.5 md:px-6 rounded-xl shadow-md transition duration-150 flex items-center gap-2 text-xs md:text-sm">
+                Next <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 12;
+
+        // Populate bottom indicator circles programmatically
+        const dotsContainer = document.getElementById('progressDots');
+        for (let i = 1; i <= totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${i === 1 ? 'bg-cozyCoral w-4' : 'bg-slate-300'}`;
+            dot.id = `dot-${i}`;
+            dot.onclick = () => goToSlide(i);
+            dot.style.cursor = 'pointer';
+            dotsContainer.appendChild(dot);
+        }
+
+        function updateProgress() {
+            document.getElementById('slideIndicator').innerText = `Slide ${currentSlide} of ${totalSlides}`;
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) {
+                    if (i === currentSlide) {
+                        dot.className = 'w-4 h-2 rounded-full bg-cozyCoral transition-all duration-300';
+                    } else {
+                        dot.className = 'w-2 h-2 rounded-full bg-slate-300 transition-all duration-300';
+                    }
+                }
+            }
+        }
+
+        function goToSlide(slideNum) {
+            const currentElement = document.getElementById(`slide${currentSlide}`);
+            if (currentElement) {
+                currentElement.classList.remove('active');
+            }
+            currentSlide = slideNum;
+            const nextElement = document.getElementById(`slide${currentSlide}`);
+            if (nextElement) {
+                nextElement.classList.add('active');
+            }
+            updateProgress();
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            } else {
+                goToSlide(1); // loop back
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            } else {
+                goToSlide(totalSlides); // loop back to end
+            }
+        }
+
+        // Support for arrow keys
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Toggle flip postcard visual card effect
+        function flipCard(cardId, event) {
+            // Prevent flipping if they click the file upload overlay button or file input
+            if (event.target.closest('input') || event.target.closest('.upload-btn')) {
+                return;
+            }
+            const innerCard = document.getElementById(cardId);
+            if (innerCard) {
+                innerCard.classList.toggle('flipped');
+            }
+        }
+
+        // Trigger hidden input upload click
+        function triggerUpload(inputId, event) {
+            event.stopPropagation(); // Avoid parent flipping event trigger
+            document.getElementById(inputId).click();
+        }
+
+        // Dynamic local photo upload renderer
+        function handlePhotoUpload(input, imgId, placeholderId = null) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const imgElement = document.getElementById(imgId);
+                    imgElement.src = e.target.result;
+                    imgElement.classList.remove('hidden');
+                    if (placeholderId) {
+                        document.getElementById(placeholderId).classList.add('hidden');
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Fallback helper for local images
+        function handleImgLoad(imgElement, placeholderId) {
+            imgElement.classList.remove('hidden');
+            const ph = document.getElementById(placeholderId);
+            if (ph) {
+                ph.classList.add('hidden');
+            }
+        }
+
+        function handleImgError(imgElement, placeholderId) {
+            imgElement.classList.add('hidden');
+            const ph = document.getElementById(placeholderId);
+            if (ph) {
+                ph.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
